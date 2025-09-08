@@ -1,0 +1,33 @@
+# Full fine-tuning (baseline)
+variant: baseline   # baseline | lora | qlora
+base_model: openai/whisper-tiny.en
+
+# Data
+dataset_name: librispeech_asr      # librispeech_asr | common_voice_16_1
+dataset_config: clean
+dataset_split_train: validation
+dataset_split_eval: validation
+sample_pct: 0.01                    # 1% quick proto
+max_train_samples: 500              # cap for speed on Nano
+max_eval_samples: 200
+
+# Training
+output_dir: outputs/baseline
+num_train_epochs: 1
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 1
+learning_rate: 1.5e-4
+fp16: false
+bf16: false
+seed: 42
+log_every_steps: 25
+save_total_limit: 2
+evaluation_strategy: steps
+eval_steps: 100
+save_steps: 100
+warmup_ratio: 0.1
+
+# Audio / Processing
+do_lower_case: true
+remove_punctuation: true

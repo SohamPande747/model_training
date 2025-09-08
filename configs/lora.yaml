@@ -1,0 +1,42 @@
+variant: lora
+base_model: openai/whisper-tiny.en
+
+dataset_name: hf-internal-testing/librispeech_asr_demo
+dataset_config: clean
+dataset_split_train: validation
+dataset_split_eval: validation
+
+sample_pct: 0.01
+max_train_samples: 500
+max_eval_samples: 200
+
+output_dir: outputs/lora
+num_train_epochs: 1
+per_device_train_batch_size: 16
+per_device_eval_batch_size: 16
+gradient_accumulation_steps: 1
+learning_rate: 2e-4
+fp16: false
+bf16: false
+seed: 42
+log_every_steps: 25
+save_total_limit: 2
+evaluation_strategy: steps
+eval_steps: 100
+save_steps: 100
+warmup_ratio: 0.1
+
+# LoRA specifics
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules:
+  - q_proj
+  - v_proj
+  - k_proj
+  - out_proj
+  - fc1
+  - fc2
+
+do_lower_case: true
+remove_punctuation: true
